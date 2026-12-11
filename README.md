@@ -4,7 +4,7 @@ Desktop WhatsApp Bulk Sender, Group Contact Exporter & Smart Auto-Reply for Wind
 
 - **Sharing & Download Page:** https://pradeepkole.github.io/whatsend/
 - **User Manual (English / मराठी / हिंदी):** https://pradeepkole.github.io/whatsend/User_Manual.html
-- **Latest Windows Installer (`.exe`):** https://github.com/pradeepkole/whatsend/releases/latest/download/WhatSend-Setup-1.2.1.exe
+- **Latest Windows Installer (`.exe`):** https://github.com/pradeepkole/whatsend/releases/latest/download/WhatSend-Setup-1.2.2.exe
 
 ---
 
