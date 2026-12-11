@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatSend — Search Computers | Desktop WhatsApp Sender &amp; Auto-Reply</title>
+  <style>
+    :root {
+      --brand-blue: #0b4ea2;
+      --brand-blue-dark: #083a7a;
+      --brand-sky: #0095da;
+      --brand-yellow: #f2df00;
+      --wa-green: #128c7e;
+      --wa-green-dark: #075e54;
+      --bg-page: #f4f7fc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f5f8fc;
+      --text-main: #162238;
+      --text-muted: #52627a;
+      --border: #d7e2f1;
+      --radius: 16px;
+      --shadow: 0 8px 26px rgba(11, 78, 162, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Nirmala UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(0, 149, 218, 0.14) 0%, transparent 32%),
+        radial-gradient(circle at 92% 18%, rgba(37, 211, 102, 0.14) 0%, transparent 34%),
+        radial-gradient(circle at 82% 82%, rgba(242, 223, 0, 0.14) 0%, transparent 36%),
+        radial-gradient(circle at 14% 78%, rgba(139, 92, 246, 0.10) 0%, transparent 34%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 18px rgba(11, 78, 162, 0.08);
+    }
+
+    .topbar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #0b4ea2 0%, #0095da 25%, #25d366 52%, #f2df00 76%, #f97316 100%);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      height: 46px;
+      width: auto;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      padding: 3px 7px;
+      background: #ffffff;
+      object-fit: contain;
+      box-shadow: 0 2px 8px rgba(11, 78, 162, 0.1);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #0b4ea2, #0095da);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .lang-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--brand-sky);
+      transform: translateY(-1px);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, #0b4ea2, #0095da);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(0, 149, 218, 0.3);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 18px 52px;
+    }
+
+    /* Vivid Hero */
+    .hero {
+      background: linear-gradient(135deg, #0a3680 0%, #0b5ed7 36%, #0095da 70%, #10a37f 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 40px 34px;
+      box-shadow: 0 18px 40px rgba(11, 78, 162, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 340px;
+      height: 340px;
+      top: -120px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(242, 223, 0, 0.28) 0%, rgba(242, 223, 0, 0) 70%);
+    }
+
+    .hero::after {
+      width: 280px;
+      height: 280px;
+      bottom: -130px;
+      left: 18%;
+      background: radial-gradient(circle, rgba(37, 211, 102, 0.28) 0%, rgba(37, 211, 102, 0) 70%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--brand-yellow);
+      box-shadow: 0 0 10px var(--brand-yellow);
+    }
+
+    .hero h2 {
+      margin: 0 0 12px;
+      font-size: 31px;
+      line-height: 1.25;
+      font-weight: 800;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      max-width: 780px;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 11px;
+      font-size: 14.5px;
+      font-weight: 800;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #ffe347 0%, #ffb300 100%);
+      color: #0e2242;
+      box-shadow: 0 6px 18px rgba(255, 193, 7, 0.42);
+    }
+
+    .btn-manual {
+      background: #ffffff;
+      color: #0b4ea2;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25d366 0%, #0ea572 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(16, 163, 127, 0.36);
+    }
+
+    .btn-call {
+      background: linear-gradient(135deg, #0b4ea2 0%, #0095da 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(0, 149, 218, 0.28);
+    }
+
+    .btn-outline-dark {
+      background: #ffffff;
+      color: var(--brand-blue);
+      border-color: var(--brand-sky);
+    }
+
+    .hero-note {
+      margin-top: 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 38px;
+    }
+
+    .section-head {
+      margin-bottom: 18px;
+    }
+
+    .section-head h3 {
+      margin: 0 0 4px;
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--brand-blue);
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    /* Color-Coded Feature Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--card-accent, linear-gradient(90deg, #0b4ea2, #0095da));
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(11, 78, 162, 0.13);
+      border-color: var(--card-border-hover, var(--brand-sky));
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--card-accent, linear-gradient(135deg, #0b4ea2, #0095da));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      font-weight: 800;
+      box-shadow: 0 6px 14px var(--icon-glow, rgba(0, 149, 218, 0.28));
+    }
+
+    .feature-card h4 {
+      margin: 2px 0 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* 8 Card Themes */
+    .theme-blue {
+      --card-accent: linear-gradient(135deg, #0b4ea2, #0095da);
+      --icon-glow: rgba(0, 149, 218, 0.30);
+      --card-border-hover: #0095da;
+      background: linear-gradient(180deg, #ffffff 0%, #f3f9ff 100%);
+    }
+
+    .theme-rose {
+      --card-accent: linear-gradient(135deg, #e11d48, #fb7185);
+      --icon-glow: rgba(225, 29, 72, 0.28);
+      --card-border-hover: #fb7185;
+      background: linear-gradient(180deg, #ffffff 0%, #fff4f6 100%);
+    }
+
+    .theme-emerald {
+      --card-accent: linear-gradient(135deg, #059669, #25d366);
+      --icon-glow: rgba(16, 185, 129, 0.30);
+      --card-border-hover: #10b981;
+      background: linear-gradient(180deg, #ffffff 0%, #f1fcf7 100%);
+    }
+
+    .theme-purple {
+      --card-accent: linear-gradient(135deg, #7c3aed, #a855f7);
+      --icon-glow: rgba(124, 58, 237, 0.28);
+      --card-border-hover: #a855f7;
+      background: linear-gradient(180deg, #ffffff 0%, #f8f4ff 100%);
+    }
+
+    .theme-orange {
+      --card-accent: linear-gradient(135deg, #ea580c, #f59e0b);
+      --icon-glow: rgba(234, 88, 12, 0.28);
+      --card-border-hover: #f59e0b;
+      background: linear-gradient(180deg, #ffffff 0%, #fff8f0 100%);
+    }
+
+    .theme-green {
+      --card-accent: linear-gradient(135deg, #15803d, #22c55e);
+      --icon-glow: rgba(21, 128, 61, 0.28);
+      --card-border-hover: #22c55e;
+      background: linear-gradient(180deg, #ffffff 0%, #f2fbf4 100%);
+    }
+
+    .theme-cyan {
+      --card-accent: linear-gradient(135deg, #0284c7, #06b6d4);
+      --icon-glow: rgba(6, 182, 212, 0.30);
+      --card-border-hover: #06b6d4;
+      background: linear-gradient(180deg, #ffffff 0%, #f0fbfe 100%);
+    }
+
+    .theme-indigo {
+      --card-accent: linear-gradient(135deg, #4338ca, #6366f1);
+      --icon-glow: rgba(99, 102, 241, 0.28);
+      --card-border-hover: #6366f1;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f5ff 100%);
+    }
+
+    /* Colorful 4-Step Install Journey */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .step-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--step-accent, linear-gradient(90deg, #0b4ea2, #0095da));
+    }
+
+    .step-num {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--step-accent, linear-gradient(135deg, #0b4ea2, #0095da));
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(11, 78, 162, 0.18);
+    }
+
+    .step-1 { --step-accent: linear-gradient(135deg, #0b4ea2, #0095da); }
+    .step-2 { --step-accent: linear-gradient(135deg, #7c3aed, #ec4899); }
+    .step-3 { --step-accent: linear-gradient(135deg, #ea580c, #f59e0b); }
+    .step-4 { --step-accent: linear-gradient(135deg, #059669, #25d366); }
+
+    .step-card h4 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Vibrant Trial & Support Banner */
+    .support-banner {
+      margin-top: 38px;
+      background: linear-gradient(135deg, #fffbe6 0%, #e6faf5 52%, #e8f1ff 100%);
+      border: 2px solid #12a17f;
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 10px 28px rgba(18, 140, 126, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .support-info {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .support-info h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      font-weight: 800;
+      color: #0b4ea2;
+    }
+
+    .support-info p {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: #162238;
+      font-weight: 700;
+    }
+
+    .req-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .req-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .pill-blue {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-color: #bae6fd;
+    }
+
+    .pill-purple {
+      background: #f3e8ff;
+      color: #6d28d9;
+      border-color: #ddd6fe;
+    }
+
+    .pill-green {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #bbf7d0;
+    }
+
+    .support-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Branded Gradient Footer */
+    .footer {
+      text-align: center;
+      padding: 20px 16px;
+      background: linear-gradient(90deg, #082f6e 0%, #0b4ea2 55%, #0077b6 100%);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--brand-yellow);
+      display: inline-block;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 26px 18px;
+      }
+      .hero h2 {
+        font-size: 23px;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/search-computers-logo.jpg" alt="Search Computers" class="brand-logo" onerror="this.style.display='none'" />
+      <div>
+        <h1 class="brand-title">WhatSend</h1>
+        <p class="brand-sub" id="topSub">Search Computers • 9822681814 • Office Time: 10:00 AM – 6:00 PM</p>
+      </div>
+    </div>
+
+    <div class="lang-tabs" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" data-lang="mr">मराठी</button>
+      <button type="button" class="lang-btn" data-lang="en">English</button>
+      <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-badge">
+          <span class="hero-dot" aria-hidden="true"></span>
+          <span id="heroBadge">Windows 10 / 11 डेस्कटॉप सॉफ्टवेअर • कोणतेही पेड API नाही</span>
+        </div>
+        <h2 id="heroTitle">तुमच्या PC वरून सोप्या पद्धतीने WhatsApp मेसेजिंग, ग्रुप एक्सपोर्ट आणि ऑटो-रिप्लाय!</h2>
+        <p id="heroDesc">
+          Search Computers ने बनवलेले <strong>WhatSend</strong> हे व्यावसायिक Windows सॉफ्टवेअर थेट तुमच्या संगणकावरून WhatsApp Web ला जोडले जाते — प्रत्येक ग्राहकाला त्यांच्या नावासह मेसेज, फोटो, व्हिडिओ आणि २४ तास ऑटो-रिप्लाय पाठवा.
+        </p>
+        <div class="hero-chips">
+          <span class="hero-chip" id="heroChip1">✓ पेड API ची गरज नाही</span>
+          <span class="hero-chip" id="heroChip2">✓ मराठी • English • हिंदी</span>
+          <span class="hero-chip" id="heroChip3">✓ अ‍ॅन्टी-बॅन सेफ्टी डिलीज</span>
+        </div>
+        <div class="hero-actions">
+          <a
+            id="btnDownloadSetup"
+            class="btn btn-download"
+            href="https://github.com/pradeepkole/whatsend/releases/latest/download/WhatSend-Setup-1.2.0.exe"
+            target="_blank"
+            rel="noopener"
+          >
+            ⬇ <span id="btnDownloadText">WhatSend सेटअप डाउनलोड करा (.exe)</span>
+          </a>
+          <a id="btnOpenManual" class="btn btn-manual" href="User_Manual.html?lang=mr">
+            📖 <span id="btnManualText">वापर मॅन्युअल पहा</span>
+          </a>
+          <a
+            id="btnWhatsAppTrial"
+            class="btn btn-whatsapp"
+            href="https://wa.me/919822681814?text=Hello%20Search%20Computers%2C%20I%20want%20WhatSend%207-Day%20Trial%20Key%20%2F%20License%20details."
+            target="_blank"
+            rel="noopener"
+          >
+            💬 <span id="btnWhatsAppText">७-दिवसांची Trial Key मिळवा</span>
+          </a>
+        </div>
+        <div class="hero-note" id="heroNote">
+          आवृत्ती 1.2.0 • Windows 10 / 11 (64-bit) • Google Chrome किंवा Microsoft Edge आवश्यक
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section">
+      <div class="section-head">
+        <h3 id="featuresTitle">WhatSend ची प्रमुख वैशिष्ट्ये</h3>
+        <p id="featuresSub">व्यवसाय वाढवण्यासाठी लागणाऱ्या सर्व सुविधा एकाच सोप्या डेस्कटॉप स्क्रीनवर</p>
+      </div>
+
+      <div id="featuresGrid" class="features-grid"></div>
+    </section>
+
+    <!-- INSTALL & ACTIVATION STEPS -->
+    <section class="section">
+      <div class="section-head">
+        <h3 id="stepsTitle">इन्स्टॉल आणि सुरू करण्याची सोपी ४-टप्प्यांची पद्धत</h3>
+        <p id="stepsSub">फक्त काही मिनिटांत तुमच्या PC वर सॉफ्टवेअर सुरू करा</p>
+      </div>
+
+      <div id="stepsGrid" class="steps-grid"></div>
+    </section>
+
+    <!-- TRIAL & CONTACT BANNER -->
+    <section class="support-banner">
+      <div class="support-info">
+        <h3 id="supportTitle">७-दिवसांचे ट्रायल आणि १-वर्षाचे लायसन्स</h3>
+        <p id="supportDesc">
+          किंमत व ७-दिवसांच्या ट्रायलसाठी Search Computers (9822681814) शी संपर्क साधा • ऑफिस वेळ: सकाळी १०:०० ते संध्याकाळी ६:००
+        </p>
+        <div class="req-pills">
+          <span class="req-pill pill-blue" id="reqOs">Windows 10 / 11 (64-bit)</span>
+          <span class="req-pill pill-purple" id="reqBrowser">Chrome / Edge ब्राउझर</span>
+          <span class="req-pill pill-green" id="reqNet">इंटरनेट कनेक्शन</span>
+        </div>
+      </div>
+
+      <div class="support-cta">
+        <a
+          class="btn btn-whatsapp"
+          href="https://wa.me/919822681814?text=Hello%20Search%20Computers%2C%20I%20want%20WhatSend%207-Day%20Trial%20Key%20%2F%20License%20details."
+          target="_blank"
+          rel="noopener"
+        >
+          💬 <span id="ctaWaText">WhatsApp: 9822681814</span>
+        </a>
+        <a class="btn btn-call" href="tel:+919822681814">
+          📞 <span id="ctaCallText">कॉल करा: 9822681814</span>
+        </a>
+        <a id="ctaManualLink" class="btn btn-outline-dark" href="User_Manual.html?lang=mr">
+          📖 <span id="ctaManualText">संपूर्ण मॅन्युअल वाचा</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer-dot" aria-hidden="true"></span>
+    <span id="footerText">Designed &amp; Developed by Search Computers • संपर्क: 9822681814 • ऑफिस वेळ: सकाळी १०:०० ते संध्याकाळी ६:००</span>
+  </footer>
+
+  <script>
+    (function () {
+      const featureThemes = [
+        'theme-blue',
+        'theme-rose',
+        'theme-emerald',
+        'theme-purple',
+        'theme-orange',
+        'theme-green',
+        'theme-cyan',
+        'theme-indigo'
+      ];
+
+      const content = {
+        mr: {
+          topSub: 'Search Computers • 9822681814 • ऑफिस वेळ: १०:०० ते ६:००',
+          heroBadge: 'Windows 10 / 11 डेस्कटॉप सॉफ्टवेअर • कोणतेही पेड API नाही',
+          heroTitle: 'तुमच्या PC वरून सोप्या पद्धतीने WhatsApp मेसेजिंग, ग्रुप एक्सपोर्ट आणि ऑटो-रिप्लाय!',
+          heroDesc:
+            'Search Computers ने बनवलेले WhatSend हे व्यावसायिक Windows सॉफ्टवेअर थेट तुमच्या संगणकावरून WhatsApp Web ला जोडले जाते — प्रत्येक ग्राहकाला त्यांच्या नावासह मेसेज, फोटो, व्हिडिओ आणि २४ तास ऑटो-रिप्लाय पाठवा.',
+          heroChip1: '✓ पेड API ची गरज नाही',
+          heroChip2: '✓ मराठी • English • हिंदी',
+          heroChip3: '✓ अ‍ॅन्टी-बॅन सेफ्टी डिलीज',
+          btnDownloadText: 'WhatSend सेटअप डाउनलोड करा (.exe)',
+          btnManualText: 'वापर मॅन्युअल पहा',
+          btnWhatsAppText: '७-दिवसांची Trial Key मिळवा',
+          heroNote: 'आवृत्ती 1.2.0 • Windows 10 / 11 (64-bit) • Google Chrome किंवा Microsoft Edge आवश्यक',
+          featuresTitle: 'WhatSend ची प्रमुख वैशिष्ट्ये',
+          featuresSub: 'व्यवसाय वाढवण्यासाठी लागणाऱ्या सर्व सुविधा एकाच सोप्या डेस्कटॉप स्क्रीनवर',
+          features: [
+            {
+              icon: '✉',
+              title: '{Name} सह वैयक्तिक बल्क मेसेजिंग',
+              desc: 'निवडलेल्या किंवा सर्व कॉन्टॅक्ट्सना त्यांच्या नावासह मेसेज पाठवा. स्पॅम ब्लॉक टाळण्यासाठी १५–३० सेकंदांचे सुरक्षित अंतर आणि बॅच मर्यादा.'
+            },
+            {
+              icon: '🖼',
+              title: 'फोटो, व्हिडिओ आणि थेट प्रीव्ह्यू',
+              desc: 'मेसेजसोबत फोटो किंवा व्हिडिओ जोडा आणि पाठवण्यापूर्वी WhatsApp सारखा लाइव्ह प्रीव्ह्यू पहा. मोठ्या फाइल्ससाठी Document पर्याय उपलब्ध.'
+            },
+            {
+              icon: '🤖',
+              title: 'स्मार्ट ऑटो-रिप्लाय (Auto-Reply)',
+              desc: 'ग्राहकाचा मेसेज आल्यास मजकूर आणि फोटो/व्हिडिओसह आपोआप उत्तर पाठवा — एका व्यक्तीला एकदाच उत्तर व ग्रुप चॅट्स टाळण्याची सोय.'
+            },
+            {
+              icon: '📁',
+              title: 'Saved Templates लायब्ररी',
+              desc: 'वारंवार लागणारे मेसेज, फोटो व व्हिडिओ एकदाच सेव्ह करा. सुरक्षित फोल्डरमध्ये कॉपी होत असल्याने फाइल्स कधीच हरवत नाहीत.'
+            },
+            {
+              icon: '👥',
+              title: 'ग्रुप कॉन्टॅक्ट एक्सपोर्ट (.xlsx)',
+              desc: 'तुमच्या कोणत्याही WhatsApp ग्रुपमधील नाव आणि फोन नंबर काढून थेट Excel शीटमध्ये सेव्ह करा किंवा कॉन्टॅक्ट यादीत लोड करा.'
+            },
+            {
+              icon: '📊',
+              title: 'Excel इम्पोर्ट, Edit व Duplicate सुरक्षा',
+              desc: 'कोणतीही Excel/CSV शीट इम्पोर्ट करा, यादीतच नाव/नंबर दुरुस्त करा. अनेक फाइल्स इम्पोर्ट केल्या तरी डुप्लिकेट नंबर्स टाळले जातात.'
+            },
+            {
+              icon: '📱',
+              title: 'मल्टी-अकाउंट (QR व फोन नंबर)',
+              desc: 'QR कोड किंवा ८-अक्षरी फोन पेअरिंग कोडने WhatsApp जोडा आणि एकापेक्षा जास्त नंबर वेगवेगळ्या नावाने सेव्ह करून वापरा.'
+            },
+            {
+              icon: '📝',
+              title: 'डेली लॉग्स आणि Failed रिपोर्ट्स',
+              desc: 'प्रत्येक दिवसाचा लॉग वेगळा Append होतो आणि प्रत्येक बॅचनंतर Sent / Failed कारणांसह Excel रिपोर्ट आपोआप सेव्ह होतो.'
+            }
+          ],
+          stepsTitle: 'इन्स्टॉल आणि सुरू करण्याची सोपी ४-टप्प्यांची पद्धत',
+          stepsSub: 'फक्त काही मिनिटांत तुमच्या PC वर सॉफ्टवेअर सुरू करा',
+          steps: [
+            {
+              badge: 'टप्पा १',
+              title: 'सेटअप डाउनलोड आणि इन्स्टॉल करा',
+              desc: 'वरील पिवळ्या बटणावरून WhatSend-Setup-1.2.0.exe डाउनलोड करा, डबल-क्लिक करून Next → Install पूर्ण करा.'
+            },
+            {
+              badge: 'टप्पा २',
+              title: 'तुमचा PC Machine ID कॉपी करा',
+              desc: 'डेस्कटॉपवरून WhatSend उघडताच Activation स्क्रीनवर तुमचा SC-XXXX-XXXX-XXXX हा Machine ID दिसेल, तो Copy करा.'
+            },
+            {
+              badge: 'टप्पा ३',
+              title: 'Search Computers कडून Key मिळवा',
+              desc: 'तुमचा Machine ID 9822681814 वर WhatsApp करा आणि ७-दिवसांची Trial Key किंवा १-वर्षाची License Key मिळवा.'
+            },
+            {
+              badge: 'टप्पा ४',
+              title: 'Key टाका आणि WhatsApp जोडा',
+              desc: 'Key पेस्ट करून Activate दाबा, नंतर Connect WhatsApp वर क्लिक करून QR किंवा नंबरने खाते जोडून मेसेज सुरू करा.'
+            }
+          ],
+          supportTitle: '७-दिवसांचे ट्रायल आणि १-वर्षाचे लायसन्स',
+          supportDesc:
+            'किंमत व ७-दिवसांच्या ट्रायलसाठी Search Computers (9822681814) शी संपर्क साधा • ऑफिस वेळ: सकाळी १०:०० ते संध्याकाळी ६:००',
+          reqOs: 'Windows 10 / 11 (64-bit)',
+          reqBrowser: 'Chrome / Edge ब्राउझर',
+          reqNet: 'इंटरनेट कनेक्शन',
+          ctaWaText: 'WhatsApp: 9822681814',
+          ctaCallText: 'कॉल करा: 9822681814',
+          ctaManualText: 'संपूर्ण मॅन्युअल वाचा',
+          footerText: 'Designed & Developed by Search Computers • संपर्क: 9822681814 • ऑफिस वेळ: सकाळी १०:०० ते संध्याकाळी ६:००'
+        },
+
+        en: {
+          topSub: 'Search Computers • 9822681814 • Office Time: 10:00 AM – 6:00 PM',
+          heroBadge: 'Windows 10 / 11 Desktop Software • No Paid API Required',
+          heroTitle: 'Smart WhatsApp Messaging, Group Export & Auto-Reply Directly From Your PC',
+          heroDesc:
+            'Built by Search Computers, WhatSend connects directly to WhatsApp Web on your Windows PC — send personalized messages with names, images, and videos, export WhatsApp group contacts to Excel, and automate customer replies.',
+          heroChip1: '✓ No Paid API Needed',
+          heroChip2: '✓ English • मराठी • हिंदी',
+          heroChip3: '✓ Anti-Ban Safe Delays',
+          btnDownloadText: 'Download WhatSend Setup (.exe)',
+          btnManualText: 'Open User Manual',
+          btnWhatsAppText: 'Get 7-Day Trial Key',
+          heroNote: 'Version 1.2.0 • Windows 10 / 11 (64-bit) • Requires Google Chrome or Microsoft Edge',
+          featuresTitle: 'Key Capabilities of WhatSend',
+          featuresSub: 'Everything your business needs in a clean, beginner-friendly two-panel Windows app',
+          features: [
+            {
+              icon: '✉',
+              title: 'Personalized Bulk Messaging ({Name})',
+              desc: 'Send messages to selected or all contacts with automatic {Name} personalization and anti-ban safe delays (15–30s) plus batch limits.'
+            },
+            {
+              icon: '🖼',
+              title: 'Images, Videos & Live Preview',
+              desc: 'Attach images or videos (with optional Send as Document) and inspect a live WhatsApp-style preview before sending.'
+            },
+            {
+              icon: '🤖',
+              title: '24/7 Smart Auto-Reply',
+              desc: 'Reply automatically to incoming chats with text and image/video attachments, once-per-session protection, and group chat filtering.'
+            },
+            {
+              icon: '📁',
+              title: 'Saved Templates Library',
+              desc: 'Save recurring offers, greetings, and media once. Attached images and videos are auto-copied safely so templates never break.'
+            },
+            {
+              icon: '👥',
+              title: 'WhatsApp Group Extractor (.xlsx)',
+              desc: 'Pick any WhatsApp group and export participant names and phone numbers straight to Excel or your contact table.'
+            },
+            {
+              icon: '📊',
+              title: 'Excel Import, Inline Edit & No Duplicates',
+              desc: 'Import .xlsx or .csv sheets, edit names/numbers inline, and automatically skip duplicates across 10-digit and country-code formats.'
+            },
+            {
+              icon: '📱',
+              title: 'Multi-Account Support (QR & Phone Code)',
+              desc: 'Connect via QR scan or 8-character phone pairing code and switch between multiple labeled WhatsApp accounts easily.'
+            },
+            {
+              icon: '📝',
+              title: 'Non-Overwriting Logs & Delivery Reports',
+              desc: 'Daily activity logs append safely across multiple runs, and every batch auto-saves a 5-column Sent/Failed Excel report.'
+            }
+          ],
+          stepsTitle: 'Quick 4-Step Setup & Activation',
+          stepsSub: 'Get started on your Windows PC in just a few minutes',
+          steps: [
+            {
+              badge: 'Step 1',
+              title: 'Download & Install Setup',
+              desc: 'Click the golden Download button above to get WhatSend-Setup-1.2.0.exe, then run Next → Install.'
+            },
+            {
+              badge: 'Step 2',
+              title: 'Copy Your PC Machine ID',
+              desc: 'Open WhatSend from your Desktop. Copy the unique Machine ID (SC-XXXX-XXXX-XXXX) shown on the activation screen.'
+            },
+            {
+              badge: 'Step 3',
+              title: 'Get Key From Search Computers',
+              desc: 'Send your Machine ID on WhatsApp to 9822681814 to receive your 7-Day Trial Key or 1-Year License Key.'
+            },
+            {
+              badge: 'Step 4',
+              title: 'Activate & Connect WhatsApp',
+              desc: 'Paste your key, click Activate Key, connect your WhatsApp via QR code or phone number, and start sending.'
+            }
+          ],
+          supportTitle: '7-Day Trial & 1-Year Licensing',
+          supportDesc:
+            'Contact Search Computers (9822681814) for pricing & 7-Day Trial • Office Time: 10:00 AM – 6:00 PM',
+          reqOs: 'Windows 10 / 11 (64-bit)',
+          reqBrowser: 'Chrome or Edge Browser',
+          reqNet: 'Active Internet',
+          ctaWaText: 'WhatsApp: 9822681814',
+          ctaCallText: 'Call: 9822681814',
+          ctaManualText: 'Read Full Manual',
+          footerText: 'Designed & Developed by Search Computers • Contact: 9822681814 • Office Time: 10:00 AM – 6:00 PM'
+        },
+
+        hi: {
+          topSub: 'Search Computers • 9822681814 • ऑफिस समय: सुबह 10:00 से शाम 6:00',
+          heroBadge: 'Windows 10 / 11 डेस्कटॉप सॉफ्टवेयर • कोई पेड API नहीं',
+          heroTitle: 'सीधे अपने PC से आसान WhatsApp मैसेजिंग, ग्रुप एक्सपोर्ट और ऑटो-रिप्लाई!',
+          heroDesc:
+            'Search Computers द्वारा तैयार WhatSend सीधे आपके Windows PC से WhatsApp Web से जुड़ता है — प्रत्येक ग्राहक को नाम के साथ मैसेज, फोटो, वीडियो और 24 घंटे ऑटो-रिप्लाई भेजें।',
+          heroChip1: '✓ कोई पेड API नहीं',
+          heroChip2: '✓ हिंदी • मराठी • English',
+          heroChip3: '✓ एंटी-बैन सेफ्टी डिले',
+          btnDownloadText: 'WhatSend सेटअप डाउनलोड करें (.exe)',
+          btnManualText: 'उपयोग मैनुअल देखें',
+          btnWhatsAppText: '7-दिन की Trial Key प्राप्त करें',
+          heroNote: 'वर्ज़न 1.2.0 • Windows 10 / 11 (64-bit) • Google Chrome या Microsoft Edge आवश्यक',
+          featuresTitle: 'WhatSend की मुख्य विशेषताएं',
+          featuresSub: 'आपके व्यवसाय के लिए सभी जरूरी सुविधाएं एक ही सरल डेस्कटॉप स्क्रीन पर',
+          features: [
+            {
+              icon: '✉',
+              title: '{Name} के साथ व्यक्तिगत बल्क मैसेजिंग',
+              desc: 'चुने हुए या सभी कॉन्टैक्ट्स को उनके नाम के साथ मैसेज भेजें। स्पैम ब्लॉक से बचने के लिए 15–30 सेकंड का सुरक्षित अंतर और बैच सीमा।'
+            },
+            {
+              icon: '🖼',
+              title: 'फोटो, वीडियो और लाइव प्रीव्यू',
+              desc: 'मैसेज के साथ फोटो या वीडियो जोड़ें और भेजने से पहले WhatsApp जैसा लाइव प्रीव्यू देखें। बड़ी फाइल्स के लिए Document विकल्प उपलब्ध।'
+            },
+            {
+              icon: '🤖',
+              title: 'स्मार्ट ऑटो-रिप्लाई (Auto-Reply)',
+              desc: 'इनकमिंग मैसेज आने पर टेक्स्ट और फोटो/वीडियो के साथ अपने आप उत्तर भेजें — प्रति व्यक्ति एक बार उत्तर और ग्रुप चैट छोड़ने की सुविधा।'
+            },
+            {
+              icon: '📁',
+              title: 'Saved Templates लाइब्रेरी',
+              desc: 'बार-बार लगने वाले मैसेज, फोटो व वीडियो एक बार सेव करें। सुरक्षित फ़ोल्डर में ऑटो-कॉपी होने से फाइल्स कभी गायब नहीं होतीं।'
+            },
+            {
+              icon: '👥',
+              title: 'ग्रुप कॉन्टैक्ट एक्सपोर्ट (.xlsx)',
+              desc: 'किसी भी WhatsApp ग्रुप के सदस्यों के नाम और फोन नंबर निकालकर सीधे Excel फाइल में सेव करें या कॉन्टैक्ट सूची में जोड़ें।'
+            },
+            {
+              icon: '📊',
+              title: 'Excel इम्पोर्ट, Edit व Duplicate सुरक्षा',
+              desc: 'Excel/CSV शीट इम्पोर्ट करें, सूची में नाम/नंबर सुधारें। अतिरिक्त शीट इम्पोर्ट करते समय डुप्लिकेट नंबर अपने आप हट जाते हैं।'
+            },
+            {
+              icon: '📱',
+              title: 'मल्टी-अकाउंट (QR व फोन नंबर)',
+              desc: 'QR कोड या 8-अक्षरों के फोन पेयरिंग कोड से WhatsApp जोड़ें और एक से अधिक नंबर अलग नाम से सेव करके चलाएं।'
+            },
+            {
+              icon: '📝',
+              title: 'डेली लॉग्स और Failed रिपोर्ट्स',
+              desc: 'हर दिन का लॉग सुरक्षित जुड़ता रहता है और हर बैच के बाद Sent / Failed कारण सहित Excel रिपोर्ट अपने आप सेव होती है।'
+            }
+          ],
+          stepsTitle: 'इंस्टॉल और शुरू करने की सरल 4-चरणीय विधि',
+          stepsSub: 'कुछ ही मिनटों में अपने PC पर सॉफ्टवेयर शुरू करें',
+          steps: [
+            {
+              badge: 'चरण 1',
+              title: 'सेटअप डाउनलोड और इंस्टॉल करें',
+              desc: 'ऊपर सुनहरे बटन से WhatSend-Setup-1.2.0.exe डाउनलोड करें, डबल-क्लिक करके Next → Install पूरा करें।'
+            },
+            {
+              badge: 'चरण 2',
+              title: 'अपना PC Machine ID कॉपी करें',
+              desc: 'डेस्कटॉप से WhatSend खोलते ही Activation स्क्रीन पर दिखने वाला SC-XXXX-XXXX-XXXX Machine ID कॉपी करें।'
+            },
+            {
+              badge: 'चरण 3',
+              title: 'Search Computers से Key प्राप्त करें',
+              desc: 'अपना Machine ID 9822681814 पर WhatsApp करें और 7-दिन की Trial Key या 1-वर्षीय License Key प्राप्त करें।'
+            },
+            {
+              badge: 'चरण 4',
+              title: 'Key डालें और WhatsApp जोड़ें',
+              desc: 'Key पेस्ट करके Activate दबाएं, फिर Connect WhatsApp से QR या नंबर द्वारा खाता जोड़कर मैसेजिंग शुरू करें।'
+            }
+          ],
+          supportTitle: '7-दिन का ट्रायल और 1-वर्षीय लाइसेंस',
+          supportDesc:
+            'कीमत व 7-दिन के ट्रायल के लिए Search Computers (9822681814) से संपर्क करें • ऑफिस समय: सुबह 10:00 से शाम 6:00',
+          reqOs: 'Windows 10 / 11 (64-bit)',
+          reqBrowser: 'Chrome / Edge ब्राउज़र',
+          reqNet: 'इंटरनेट कनेक्शन',
+          ctaWaText: 'WhatsApp: 9822681814',
+          ctaCallText: 'कॉल करें: 9822681814',
+          ctaManualText: 'पूरा मैनुअल पढ़ें',
+          footerText: 'Designed & Developed by Search Computers • संपर्क: 9822681814 • ऑफिस समय: सुबह 10:00 से शाम 6:00'
+        }
+      };
+
+      const buttons = document.querySelectorAll('.lang-btn');
+      const manualBtn = document.getElementById('btnOpenManual');
+      const ctaManual = document.getElementById('ctaManualLink');
+
+      function renderCards(langData) {
+        const featuresGrid = document.getElementById('featuresGrid');
+        featuresGrid.innerHTML = '';
+        langData.features.forEach((f, idx) => {
+          const card = document.createElement('div');
+          card.className = 'feature-card ' + featureThemes[idx % featureThemes.length];
+
+          const icon = document.createElement('div');
+          icon.className = 'feature-icon';
+          icon.textContent = f.icon;
+
+          const h4 = document.createElement('h4');
+          h4.textContent = f.title;
+
+          const p = document.createElement('p');
+          p.textContent = f.desc;
+
+          card.appendChild(icon);
+          card.appendChild(h4);
+          card.appendChild(p);
+          featuresGrid.appendChild(card);
+        });
+
+        const stepsGrid = document.getElementById('stepsGrid');
+        stepsGrid.innerHTML = '';
+        langData.steps.forEach((s, idx) => {
+          const card = document.createElement('div');
+          card.className = 'step-card step-' + (idx + 1);
+
+          const num = document.createElement('span');
+          num.className = 'step-num';
+          num.textContent = s.badge;
+
+          const h4 = document.createElement('h4');
+          h4.textContent = s.title;
+
+          const p = document.createElement('p');
+          p.textContent = s.desc;
+
+          card.appendChild(num);
+          card.appendChild(h4);
+          card.appendChild(p);
+          stepsGrid.appendChild(card);
+        });
+      }
+
+      function applyLang(lang) {
+        const valid = ['mr', 'en', 'hi'].includes(lang) ? lang : 'mr';
+        const d = content[valid];
+        document.documentElement.lang = valid;
+
+        buttons.forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === valid));
+
+        document.getElementById('topSub').textContent = d.topSub;
+        document.getElementById('heroBadge').textContent = d.heroBadge;
+        document.getElementById('heroTitle').textContent = d.heroTitle;
+        document.getElementById('heroDesc').textContent = d.heroDesc;
+        document.getElementById('heroChip1').textContent = d.heroChip1;
+        document.getElementById('heroChip2').textContent = d.heroChip2;
+        document.getElementById('heroChip3').textContent = d.heroChip3;
+        document.getElementById('btnDownloadText').textContent = d.btnDownloadText;
+        document.getElementById('btnManualText').textContent = d.btnManualText;
+        document.getElementById('btnWhatsAppText').textContent = d.btnWhatsAppText;
+        document.getElementById('heroNote').textContent = d.heroNote;
+        document.getElementById('featuresTitle').textContent = d.featuresTitle;
+        document.getElementById('featuresSub').textContent = d.featuresSub;
+        document.getElementById('stepsTitle').textContent = d.stepsTitle;
+        document.getElementById('stepsSub').textContent = d.stepsSub;
+        document.getElementById('supportTitle').textContent = d.supportTitle;
+        document.getElementById('supportDesc').textContent = d.supportDesc;
+        document.getElementById('reqOs').textContent = d.reqOs;
+        document.getElementById('reqBrowser').textContent = d.reqBrowser;
+        document.getElementById('reqNet').textContent = d.reqNet;
+        document.getElementById('ctaWaText').textContent = d.ctaWaText;
+        document.getElementById('ctaCallText').textContent = d.ctaCallText;
+        document.getElementById('ctaManualText').textContent = d.ctaManualText;
+        document.getElementById('footerText').textContent = d.footerText;
+
+        const manualHref = 'User_Manual.html?lang=' + valid;
+        manualBtn.setAttribute('href', manualHref);
+        ctaManual.setAttribute('href', manualHref);
+
+        renderCards(d);
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang')));
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      applyLang(params.get('lang') || 'mr');
+    })();
+  </script>
+</body>
+</html>
